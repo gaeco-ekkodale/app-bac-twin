@@ -1,0 +1,150 @@
+# Copyright (c) 2025 Ekkodale GmbH. All rights reserved.
+#
+# This file is part of the gaeco platform system.
+#
+# Use of this file is governed by the terms of the license
+# in LICENSE.md at the root of this repository.
+# Unauthorized copying, modification, distribution, or use of this file,
+# via any medium, is strictly prohibited except as expressly permitted
+# under that license.
+
+# BACtwin - BACnet data points (AMEV BACtwin BAS) linked to the buildings, storeys, spaces and
+# elements of the gaeco graph. The platform host registers the client app-bac-twin by the labels
+# app.client*, the app and the viewer by app.mfe.*.
+services:
+  # --------------------------------------------------------------------------
+  # PostgreSQL of the BACtwin service (projections of the use cases and the graph, operator
+  # specifications, imports, audit)
+  # --------------------------------------------------------------------------
+  bac-twin-postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${BACTWIN_POSTGRES_PASSWORD}
+      POSTGRES_USER: bactwin
+      POSTGRES_DB: bactwin
+    volumes:
+      # PostgreSQL 18 keeps its data in a versioned folder below /var/lib/postgresql.
+      # Long "type: bind" form so `docker compose config --no-path-resolution` keeps
+      # the ${VOLUME_BASE_PATH} source intact (short form gets mis-typed as a volume).
+      - type: bind
+        source: ${VOLUME_BASE_PATH}/bactwin/postgres/
+        target: /var/lib/postgresql
+        bind:
+          create_host_path: true
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1", "-d", "bactwin", "-U", "bactwin"]
+      interval: 10s
+      timeout: 5s
+      retries: 50
+      start_period: 30s
+
+  bac-twin-server:
+    image: ${IMAGE_BASE_PATH}/bac-twin-server:${BACTWIN_SERVER_TAG}
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # The client app-bac-twin; the platform host creates it with this secret (label app.client.secret).
+      KEYCLOAK_CLIENT_ID: app-bac-twin
+      KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET}
+      # Memory: workstation GC that compacts sooner, a heap limit as a safety net, two malloc arenas
+      # (librdkafka's threads leave freed memory in each).
+      DOTNET_gcServer: "0"
+      DOTNET_GCConserveMemory: "5"
+      DOTNET_GCHeapHardLimit: "0x20000000"
+      DOTNET_TieredPGO: "0"
+      MALLOC_ARENA_MAX: "2"
+      Database__Host: bac-twin-postgres
+      Database__Port: 5432
+      Database__Name: bactwin
+      Database__User: bactwin
+      Database__Password: ${BACTWIN_POSTGRES_PASSWORD}
+      # Keycloak - issuer (token "iss", public address) and metadata/JWKS address stay separate
+      # (local-e2e FINDINGS F1): ServerUrl is where the service fetches the metadata from,
+      # Authority the issuer it accepts.
+      Keycloak__ServerUrl: https://${KEYCLOAK_SERVER_HOSTNAME}
+      Keycloak__Realm: ${KEYCLOAK_REALM}
+      Keycloak__Authority: https://${KEYCLOAK_SERVER_HOSTNAME}/realms/${KEYCLOAK_REALM}
+      # Kafka: reads the use cases and the graph of the use cases assigned to app-bac-twin in PlatformConfig,
+      # writes its inbox. The login is the client app-bac-twin (KEYCLOAK_CLIENT_ID, KEYCLOAK_CLIENT_SECRET above).
+      Kafka__Address: ${KAFKA_ADDRESS}
+      Kafka__TokenEndpoint: ${KEYCLOAK_URL}/realms/${KEYCLOAK_REALM}/protocol/openid-connect/token
+    networks:
+      - internal
+      - gaeco-network
+      - traefik-proxy
+    depends_on:
+      bac-twin-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/80 && echo -e 'GET /health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && cat <&3 | grep -q '200 OK'"]
+      interval: 10s
+      timeout: 5s
+      retries: 50
+    labels:
+      # The client app-bac-twin: Kafka access and the inbox to the event router, see the PluginHost's
+      # app registration. Its plugins below carry the same name.
+      - "app.client=app-bac-twin"
+      - "app.client.secret=${KEYCLOAK_CLIENT_SECRET}"
+      - "app.client.kafka=true"
+      - "app.client.inbox=true"
+      # Client role admin (the group Admin gets it): changing the operator specifications.
+      - "app.client.role.admin=Darf Betreibervorgaben ändern"
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-proxy"
+      - "traefik.http.routers.${STACK_NAME}-server.rule=Host(`bactwin.api.${DOMAIN}`)"
+      - "traefik.http.routers.${STACK_NAME}-server.entrypoints=https"
+      - "traefik.http.routers.${STACK_NAME}-server.tls.certresolver=letsencrypt"
+      - "traefik.http.services.${STACK_NAME}-server.loadbalancer.server.port=80"
+
+  # --------------------------------------------------------------------------
+  # Micro-frontend "BACtwin": the menu entry. The AppOrchestrator reports the labels to the
+  # platform host. No depends_on the server: the entry stays while the server restarts.
+  # --------------------------------------------------------------------------
+  bac-twin-client:
+    image: ${IMAGE_BASE_PATH}/bac-twin-client:${BACTWIN_CLIENT_TAG}
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: https://bactwin.api.${DOMAIN}
+      VITE_BACTWIN_PATH: ${BACTWIN_MOUNT_ROUTE}
+    networks:
+      - gaeco-network
+    labels:
+      "app.client": "app-bac-twin"
+      "app.mfe.displayName": "BACtwin"
+      "app.mfe.description": "BACnet-Datenpunkte nach AMEV BACtwin an Gebäude, Geschosse, Räume und Bauteile des Gebäudegraphen hängen"
+      "app.mfe.iconPath": "/bactwin.svg"
+      "app.mfe.entrypointPath": "/assets/remoteEntry.js"
+      "app.mfe.exposedModule": "BactwinApp"
+      "app.mfe.route": "${BACTWIN_MOUNT_ROUTE}"
+
+  # --------------------------------------------------------------------------
+  # Viewer "BACnet" in the PluginHost's viewer bar: the data points of the selected building
+  # object, or the selected data point. Same image as the app.
+  # --------------------------------------------------------------------------
+  bac-twin-viewer:
+    image: ${IMAGE_BASE_PATH}/bac-twin-client:${BACTWIN_CLIENT_TAG}
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: https://bactwin.api.${DOMAIN}
+      VITE_BACTWIN_PATH: ${BACTWIN_MOUNT_ROUTE}
+    networks:
+      - gaeco-network
+    labels:
+      "app.client": "app-bac-twin"
+      "app.mfe.entrypointPath": "/assets/remoteEntry.js"
+      "app.mfe.exposedModule": "BactwinViewer"
+      "app.mfe.viewer.title": "BACnet"
+      "app.mfe.viewer.classifications": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/*,https://gaeco.ekkodale.com/ontology/mont#BACtwinDataPoint"
+      "app.mfe.viewer.indicator": "incoming:https://gaeco.ekkodale.com/ontology/mont#isAbout"
+
+networks:
+  internal:
+  gaeco-network:
+    name: ${ENVIRONMENT_NETWORK}
+    external: true
+  traefik-proxy:
+    name: ${TRAEFIK_NETWORK}
+    external: true

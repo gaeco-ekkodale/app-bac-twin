@@ -1,0 +1,201 @@
+ABF438_04yyzz_R0001_480_RAR04°01_#####_###_TURxx_#####_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem Segment Tür
+ABF438_04yyzz_R0001_480_RAR04°01_#####_###_TURxx_GS~xx_RMA01	BI_RM_AMEV1	Gebäudeautomationssystem Segment Tür Endschalter Rückmeldung Auf
+ABF438_04yyzz_R0001_480_RAR04°01_#####_###_TURxx_GS~xx_RMA01_TL	TL_BN_AMEV1	Gebäudeautomationssystem Segment Tür Endschalter Rückmeldung Auf Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_BMA01_###_#####_#####_SV~01	SV_BGP_AMEV1	Fernmelde- und IT-Anlagen   Brandmeldeanlage 
+ABF438_04yyzz_R0001_480_RAR04°01_BMA01_###_BMZ01_#####_SSM01	BI_SM_AMEV1	Fernmelde- und IT-Anlagen   Brandmeldeanlage Brandmeldezentrale Sammelstörmeldung
+ABF438_04yyzz_R0001_480_RAR04°01_BMA01_###_BEK01_#####_GM~01	BI_GM_AMEV1	Fernmelde- und IT-Anlagen   Brandmeldeanlage Branderkennung Gefahrmeldung
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_#####_SV~01	SV_AGG_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_#####_DEV01	DEV_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS Device
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_#####_CAL01	CAL_FT_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS Kalender
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_#####_CAL02	CAL_SF_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS Kalender  02
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_#####_NC~10	NC_GM_PSA_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS Meldeklasse  10
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_#####_NC~15	NC_GM_OSA_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS Meldeklasse  15
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_#####_NC~20	NC_AM_GA_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS Meldeklasse  20
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_#####_NC~30	NC_SM_GA_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS Meldeklasse  30
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_#####_NC~40	NC_WM_GA_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS Meldeklasse  40
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_#####_NC~42	NC_WM_GAQ_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS Meldeklasse  42
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_#####_NC~45	NC_RVM_GA_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS Meldeklasse  45
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_#####_NC~50	NC_HD_GA_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS Meldeklasse  50
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_#####_NC~60	NC_SYS_GA_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS Meldeklasse  60
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_#####_NC~70	NC_TL_GA_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS Meldeklasse  70
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_#####_NC~80	NC_SO_GA_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS Meldeklasse  80
+ABF438_04yyzz_R0001_480_RAR04°01_RVT01_RU~_AS~01_PBT01_SM~01	BI_SM_SYS_AMEV1	Fernmelde- und IT-Anlagen   Raumverteiler 1 Raum AS Pufferbatterie Störmeldung
+ABF438_04yyzz_R0001_480_RAR04°01_AME01_RU~_PJW01_MOT01_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  Raumverteiler Raum Projektionswand
+ABF438_04yyzz_R0001_480_RAR04°01_AME01_RU~_PJW01_MOT01_SBA01	BO_SB_AMEV1	Gebäudeautomationssystem  Raumverteiler Raum Projektionswand Schaltbefehl Auf
+ABF438_04yyzz_R0001_480_RAR04°01_AME01_RU~_PJW01_MOT01_SBZ01	BO_SB_AMEV1	Gebäudeautomationssystem  Raumverteiler Raum Projektionswand Schaltbefehl Zu
+ABF438_04yyzz_R0001_480_RAR04°01_AME01_RU~_PJW01_MOT01_SBA01_TL	TL_BN_AMEV1	Gebäudeautomationssystem  Raumverteiler Raum Projektionswand Schaltbefehl Auf Datenaufzeichnung
+ABF438_04yyzz_R0001_480_RAR04°01_AME01_RU~_PJW01_MOT01_SBZ01_TL	TL_BN_AMEV1	Gebäudeautomationssystem  Raumverteiler Raum Projektionswand Schaltbefehl Zu Datenaufzeichnung
+ABF438_04yyzz_R0001_480_RAR04°01_AME01_RU~_PJR01_###01_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  Raumverteiler Raum Projektor
+ABF438_04yyzz_R0001_480_RAR04°01_AME01_RU~_PJR01_###01_SB~01	BO_SB_AMEV1	Gebäudeautomationssystem  Raumverteiler Raum Projektor Schaltbefehl
+ABF438_04yyzz_R0001_480_RAR04°01_AME01_RU~_PJR01_###01_SB~01_TL	TL_AN_C_AMEV1	Gebäudeautomationssystem  Raumverteiler Raum Projektor Schaltbefehl Datenaufzeichnung
+ABF438_04yyzz_R0001_480_RAR04°01_AME01_RU~_###01_###01_SV~01	SV_BGP_AMEV1	Gebäudeautomationssystem  Raumverteiler Raum 
+ABF438_04yyzz_R0001_480_RAR04°01_AME01_RU~_###01_###01_	AGG_Projektionswand	
+ABF438_04yyzz_R0001_480_RAR04°01_AME01_RU~_###01_###01_	AGG_Projektor (Beamer)	
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_#####_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_#####_DEV01	DEV_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS Device
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_#####_CAL01	CAL_FT_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS Kalender
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_#####_CAL02	CAL_SF_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS Kalender  02
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_#####_NC~10	NC_GM_PSA_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS Meldeklasse  10
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_#####_NC~15	NC_GM_OSA_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS Meldeklasse  15
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_#####_NC~20	NC_AM_GA_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS Meldeklasse  20
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_#####_NC~30	NC_SM_GA_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS Meldeklasse  30
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_#####_NC~40	NC_WM_GA_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS Meldeklasse  40
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_#####_NC~42	NC_WM_GAQ_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS Meldeklasse  42
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_#####_NC~45	NC_RVM_GA_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS Meldeklasse  45
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_#####_NC~50	NC_HD_GA_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS Meldeklasse  50
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_#####_NC~60	NC_SYS_GA_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS Meldeklasse  60
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_#####_NC~70	NC_TL_GA_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS Meldeklasse  70
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_#####_NC~80	NC_SO_GA_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS Meldeklasse  80
+ABF438_04yyzz_R0001_480_RAR04°01_RVT02_RU~_AS~01_PBT01_SM~01	BI_SM_SYS_AMEV1	Gebäudeautomationssystem  Raumverteiler 2 Raum AS Pufferbatterie Störmeldung
+ABF438_04yyzz_R0001_480_RAR04°01_GBG01_RU~_EF~01_PAE01_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  Baugruppenebene Raum Präsenzerkennung
+ABF438_04yyzz_R0001_480_RAR04°01_GBG01_RU~_EF~01_PAE01_RM~01	BI_PAE_AMEV1	Gebäudeautomationssystem  Baugruppenebene Raum Präsenzerkennung Rückmeldung
+ABF438_04yyzz_R0001_480_RAR04°01_GBG01_RU~_EF~01_PAE01_RM~01_TL	TL_AN_C_AMEV1	Gebäudeautomationssystem  Baugruppenebene Raum Präsenzerkennung Rückmeldung  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_TME01_RU~_RBG01_T~~01_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  Temperierungseinheit Raum Raumbediengerät Temperatur
+ABF438_04yyzz_R0001_480_RAR04°01_TME01_RU~_RBG01_T~~01_SWV01	AV_SW_T_RU_V_AMEV1	Gebäudeautomationssystem  Temperierungseinheit Raum Raumbediengerät Temperatur Sollwertversteller
+ABF438_04yyzz_R0001_480_RAR04°01_TME01_RU~_RBG01_T~~01_MW~01	AI_MW_T_L_RU_AMEV1	Gebäudeautomationssystem  Temperierungseinheit Raum Raumbediengerät Temperatur Messwert
+ABF438_04yyzz_R0001_480_RAR04°01_TME01_RU~_RBG01_T~~01_MW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  Temperierungseinheit Raum Raumbediengerät Temperatur Messwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_GBG01_RU~_FEN01_GS~01_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  Baugruppenebene Raum Fenster Endschalter
+ABF438_04yyzz_R0001_480_RAR04°01_GBG01_RU~_FEN01_GS~01_RMA01	BI_RM_AMEV1	Gebäudeautomationssystem  Baugruppenebene Raum Fenster Endschalter Rückmeldung Auf
+ABF438_04yyzz_R0001_480_RAR04°01_GBG01_RU~_FEN01_GS~01_RMA01_TL	TL_BN_AMEV1	Gebäudeautomationssystem  Baugruppenebene Raum Fenster Endschalter Rückmeldung Auf  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_DKT01_HKV_VEN01_#####_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  Deckentemperierung Temperierung-Vorlauf Ventil
+ABF438_04yyzz_R0001_480_RAR04°01_DKT01_HKV_VEN01_MOT01_ST~01	AO_ST_AMEV1	Gebäudeautomationssystem  Deckentemperierung Temperierung-Vorlauf Ventil  Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°01_DKT01_HKV_VEN01_MOT01_ABW01_EE	EE_FLIM_AMEV1	Gebäudeautomationssystem  Deckentemperierung Temperierung-Vorlauf Ventil  Abweichung
+ABF438_04yyzz_R0001_480_RAR04°01_DKT01_HKV_VEN01_MOT01_RW~01	AI_RW_AMEV1	Gebäudeautomationssystem  Deckentemperierung Temperierung-Vorlauf Ventil  Rückführwert
+ABF438_04yyzz_R0001_480_RAR04°01_DKT01_HKV_VEN01_UBE01_HD~01_EE	EE_CCP_AMEV1	Gebäudeautomationssystem  Deckentemperierung Temperierung-Vorlauf Ventil Bedieneinheit Hand
+ABF438_04yyzz_R0001_480_RAR04°01_DKT01_HKV_VEN01_MOT01_RW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  Deckentemperierung Temperierung-Vorlauf Ventil  Rückführwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_DKT01_HKV_VEN01_LVB01_HD~01	BI_HD_AMEV12	Gebäudeautomationssystem  Deckentemperierung Temperierung-Vorlauf Ventil LVB Hand
+ABF438_04yyzz_R0001_480_RAR04°01_DKT01_HKV_VEN01_LVB01_HD~01	MV_HD_ASGM_AMEV12	Gebäudeautomationssystem  Deckentemperierung Temperierung-Vorlauf Ventil LVB Hand
+ABF438_04yyzz_R0001_480_RAR04°01_DKT01_HKV_VEN01_LVB01_HD~01_EE	EE_COB_AMEV12	Gebäudeautomationssystem  Deckentemperierung Temperierung-Vorlauf Ventil LVB Hand
+ABF438_04yyzz_R0001_480_RAR04°01_DKT01_HKV_VEN01_MOT01_RW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  Deckentemperierung Temperierung-Vorlauf Ventil  Rückführwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_GBG01_RU~_EF~xx_QCDxx_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  Baugruppenebene Raum CO2
+ABF438_04yyzz_R0001_480_RAR04°01_GBG01_RU~_EF~xx_QCDxx_MW~01	AI_MW_QCD_AMEV1	Gebäudeautomationssystem  Baugruppenebene Raum CO2 Messwert
+ABF438_04yyzz_R0001_480_RAR04°01_GBG01_RU~_EF~xx_QCDxx_MW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  Baugruppenebene Raum CO2 Messwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_ZU~_QRE01_QRA01_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem   Zuluft Rauchmelde-Einheit Rauch
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_ZU~_QRE01_QRA01_GM~01	BI_GM_AMEV1	Gebäudeautomationssystem   Zuluft Rauchmelde-Einheit Rauch Gefahrmeldung
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_ZU~_QRE01_QRA01_WM~01	BI_WM_AMEV1	Gebäudeautomationssystem   Zuluft Rauchmelde-Einheit Rauch Wartungsmeldung
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_ZU~_EF~01_T~~01_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem   Zuluft Temperatur
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_ZU~_EF~01_T~~01_MW~01	AI_MW_T_L_RU_AMEV1	Gebäudeautomationssystem   Zuluft Temperatur Messwert
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_ZU~_EF~01_T~~01_MW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem   Zuluft Temperatur Messwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_ZU~_VVR01_#####_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem   Zuluft Volumenstromregler
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_ZU~_VVR01_F~~01_SW~01	AV_SW_F_AMEV1	Gebäudeautomationssystem   Zuluft Volumenstromregler Menge Sollwert
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_ZU~_VVR01_F~~01_MW~01	AI_MW_F_AMEV1	Gebäudeautomationssystem   Zuluft Volumenstromregler Menge Messwert
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_ZU~_VVR01_F~~01_MW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem   Zuluft Volumenstromregler Menge Messwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_ZU~_VVR01_F~~01_ABW01_EE	EE_FLIM_AMEV1	Gebäudeautomationssystem   Zuluft Volumenstromregler Menge Abweichung
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_ZU~_VVR01_F~~01_LP~01	LP_AN_AMEV1	Gebäudeautomationssystem   Zuluft Volumenstromregler Menge Regler
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_ZU~_VVR01_G~~01_ST~01	AO_ST_AMEV1	Gebäudeautomationssystem   Zuluft Volumenstromregler Position Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_ZU~_VVR01_G~~01_RW~01	AI_RW_AMEV1	Gebäudeautomationssystem   Zuluft Volumenstromregler Position Rückführwert
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_ZU~_VVR01_G~~01_RW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem   Zuluft Volumenstromregler Position Rückführwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_AB~_QRE01_QRA01_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem   Abluft Rauchmelde-Einheit Rauch
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_AB~_QRE01_QRA01_GM~01	BI_GM_AMEV1	Gebäudeautomationssystem   Abluft Rauchmelde-Einheit Rauch Gefahrmeldung
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_AB~_QRE01_QRA01_WM~01	BI_WM_AMEV1	Gebäudeautomationssystem   Abluft Rauchmelde-Einheit Rauch Wartungsmeldung
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_AB~_EF~01_T~~01_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem   Abluft Temperatur
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_AB~_EF~01_T~~01_MW~01	AI_MW_T_L_RU_AMEV1	Gebäudeautomationssystem   Abluft Temperatur Messwert
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_AB~_EF~01_T~~01_MW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem   Abluft Temperatur Messwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_AB~_VVR01_#####_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem   Abluft Volumenstromregler
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_AB~_VVR01_F~~01_SW~01	AV_SW_F_AMEV1	Gebäudeautomationssystem   Abluft Volumenstromregler Menge Sollwert
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_AB~_VVR01_F~~01_MW~01	AI_MW_F_AMEV1	Gebäudeautomationssystem   Abluft Volumenstromregler Menge Messwert
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_AB~_VVR01_F~~01_MW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem   Abluft Volumenstromregler Menge Messwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_AB~_VVR01_F~~01_ABW01_EE	EE_FLIM_AMEV1	Gebäudeautomationssystem   Abluft Volumenstromregler Menge Abweichung
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_AB~_VVR01_F~~01_LP~01	LP_AN_AMEV1	Gebäudeautomationssystem   Abluft Volumenstromregler Menge Regler
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_AB~_VVR01_G~~01_ST~01	AO_ST_AMEV1	Gebäudeautomationssystem   Abluft Volumenstromregler Position Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_AB~_VVR01_G~~01_RW~01	AI_RW_AMEV1	Gebäudeautomationssystem   Abluft Volumenstromregler Position Rückführwert
+ABF438_04yyzz_R0001_480_RAR04°01_LKL01_AB~_VVR01_G~~01_RW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem   Abluft Volumenstromregler Position Rückführwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_RBG01_TAS01_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Raumbediengerät Taster
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_RBG01_TAS01_RM~01	BI_RM_AK_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Raumbediengerät Taster Rückmeldung
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_RBG01_TAS01_AST01	BV_AF_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Raumbediengerät Taster Anlagensteuerung
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_RBG01_TAS01_STA01	BV_STA_E_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Raumbediengerät Taster Status
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_EF~01_R~~01_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem   Zuluft Helligkeit
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_EF~01_R~~01_MW~01	AI_MW_T_L_RU_AMEV1	Gebäudeautomationssystem   Zuluft Helligkeit Messwert
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_EF~01_R~~01_MW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem   Zuluft Helligkeit Messwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_LEU01_LAM01_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Leuchte Lampe
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_LEU01_LAM01_ST~01	AV_ST_E_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Leuchte Lampe Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_LEU01_LAM01_ST~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Leuchte Lampe Stellsignal  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_LEU01_LAM01_SM~01	BV_SM_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Leuchte Lampe Störmeldung
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_LEU02_LAM02_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Leuchte Lampe
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_LEU02_LAM02_ST~01	AV_ST_E_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Leuchte Lampe Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_LEU02_LAM02_ST~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Leuchte Lampe Stellsignal  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_LEU02_LAM02_SM~01	BV_SM_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Leuchte Lampe Störmeldung
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_LEU03_LAM03_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Leuchte Lampe
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_LEU03_LAM03_ST~01	AV_ST_E_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Leuchte Lampe Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_LEU03_LAM03_ST~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Leuchte Lampe Stellsignal  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_ABL01_RU~_LEU03_LAM03_SM~01	BV_SM_AMEV1	Gebäudeautomationssystem  allg. Beleuchtung  Raum Leuchte Lampe Störmeldung
+ABF438_04yyzz_R0001_480_RAR04°01_SON01_n00_JAL01_#####_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie
+ABF438_04yyzz_R0001_480_RAR04°01_SON01_n00_JAL01_MOT01_AST01	MV_AS_JAL_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie  Anlagensteuerung
+ABF438_04yyzz_R0001_480_RAR04°01_SON01_n00_JAL01_G~~01_ST~01	AV_ST_POS_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Position Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°01_SON01_n00_JAL01_WIN01_ST~01	AV_ST_WIN_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Winkel Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°01_SON01_n00_JAL01_G~~01_MW~01	AV_MWC_POS_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Position Messwert
+ABF438_04yyzz_R0001_480_RAR04°01_SON01_n00_JAL01_WIN01_MWC01	AV_MWC_WIN_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Winkel Messwert berechnet
+ABF438_04yyzz_R0001_480_RAR04°01_SON01_n00_JAL01_G~~01_MW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Position Messwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_SON01_n00_JAL01_WIN01_MWC01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Winkel Messwert berechnet  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°01_SON01_n00_#####_#####_SV~01	SV_BGP_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord 
+ABF438_04yyzz_R0001_480_RAR04°01_SON01_n00_JAL01_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°01_SON01_n00_JAL02_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°01_SON01_n00_JAL03_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°01_SON01_n00_JAL04_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°01_SON01_n00_JAL05_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°01_SON01_n00_JAL06_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL01_#####_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL01_MOT01_AST01	MV_AS_JAL_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie  Anlagensteuerung
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL01_G~~01_ST~01	AV_ST_POS_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Position Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL01_WIN01_ST~01	AV_ST_WIN_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Winkel Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL01_G~~01_MW~01	AV_MWC_POS_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Position Messwert
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL01_WIN01_MWC01	AV_MWC_WIN_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Winkel Messwert berechnet
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL01_G~~01_MW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Position Messwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL01_WIN01_MWC01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Winkel Messwert berechnet  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_o00_JAL02_#####_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Ost Jalousie
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL02_MOT01_AST01	MV_AS_JAL_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie  Anlagensteuerung
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL02_G~~01_ST~01	AV_ST_POS_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Position Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL02_WIN01_ST~01	AV_ST_WIN_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Winkel Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL02_G~~01_MW~01	AV_MWC_POS_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Position Messwert
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL02_WIN01_MWC01	AV_MWC_WIN_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Winkel Messwert berechnet
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL02_G~~01_MW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Position Messwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL02_WIN01_MWC01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Winkel Messwert berechnet  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL03_#####_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL03_MOT01_AST01	MV_AS_JAL_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie  Anlagensteuerung
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL03_G~~01_ST~01	AV_ST_POS_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Position Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL03_WIN01_ST~01	AV_ST_WIN_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Winkel Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL03_G~~01_MW~01	AV_MWC_POS_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Position Messwert
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL03_WIN01_MWC01	AV_MWC_WIN_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Winkel Messwert berechnet
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL03_G~~01_MW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Position Messwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL03_WIN01_MWC01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Winkel Messwert berechnet  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL04_#####_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL04_MOT01_AST01	MV_AS_JAL_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie  Anlagensteuerung
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL04_G~~01_ST~01	AV_ST_POS_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Position Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL04_WIN01_ST~01	AV_ST_WIN_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Winkel Stellsignal
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL04_G~~01_MW~01	AV_MWC_POS_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Position Messwert
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL04_WIN01_MWC01	AV_MWC_WIN_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Winkel Messwert berechnet
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL04_G~~01_MW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Position Messwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL04_WIN01_MWC01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord Jalousie Winkel Messwert berechnet  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_#####_#####_SV~01	SV_BGP_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Nord 
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL01_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL02_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL03_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_JAL04_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_o00_#####_#####_SV~01	SV_BGP_AMEV1	Gebäudeautomationssystem  Sonnenschutz Fassade Ost 
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_o00_JAL01_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_o00_JAL02_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_o00_JAL03_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_o00_JAL04_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_o00_JAL05_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_o00_JAL06_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_o00_JAL07_	AGG_JAL_ANT_KOM_AMEV1	
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_RU~_RAExx_#####_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  Sonnenschutz Raum Raumautomationseinrichtung
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_RU~_RAExx_GAZxx_MWC01	AV_MWC_WIN	Gebäudeautomationssystem  Sonnenschutz Raum Raumautomationseinrichtung Azimutwinkel Messwert berechnet
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_RU~_RAExx_GELxx_MWC01	AV_MWC_WIN	Gebäudeautomationssystem  Sonnenschutz Raum Raumautomationseinrichtung Elevationswinkel Messwert berechnet
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_RU~_RAExx_GAZxx_MWC01_TL	TL_AN	Gebäudeautomationssystem  Sonnenschutz Raum Raumautomationseinrichtung Azimutwinkel Messwert berechnet  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_RU~_RAExx_GELxx_MWC01_TL	TL_AN	Gebäudeautomationssystem  Sonnenschutz Raum Raumautomationseinrichtung Elevationswinkel Messwert berechnet  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_RU~_RAExx_GAZxx_MIN01	AV_SW_WIN	Gebäudeautomationssystem  Sonnenschutz Raum Raumautomationseinrichtung Azimutwinkel Minimalwert
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_RU~_RAExx_GAZxx_MAX01	AV_SW_WIN	Gebäudeautomationssystem  Sonnenschutz Raum Raumautomationseinrichtung Azimutwinkel Maximalwert
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_RU~_RAExx_GELxx_MIN01	AV_SW_WIN	Gebäudeautomationssystem  Sonnenschutz Raum Raumautomationseinrichtung Elevationswinkel Minimalwert
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_RU~_RAExx_GELxx_MAX01	AV_SW_WIN	Gebäudeautomationssystem  Sonnenschutz Raum Raumautomationseinrichtung Elevationswinkel Maximalwert
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_RU~_RAExx_R~~xx_MIN01	AV_SW_E	Gebäudeautomationssystem  Sonnenschutz Raum Raumautomationseinrichtung Beleuchtungsstärke Minimalwert
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_RU~_RAExx_R~~xx_MAX01	AV_SW_E	Gebäudeautomationssystem  Sonnenschutz Raum Raumautomationseinrichtung Beleuchtungsstärke Maximalwert
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_RU~_RAExx_#####_STA01	MV_STA_G	Gebäudeautomationssystem  Sonnenschutz Raum Raumautomationseinrichtung Status
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_RU~_RAExx_#####_STA01_TL	TL_MS	Gebäudeautomationssystem  Sonnenschutz Raum Raumautomationseinrichtung Status  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°02_#####_RU~_EF~01_T~~01_SV~01	SV_AGG_AMEV1	Gebäudeautomationssystem  Raum Temperatur
+ABF438_04yyzz_R0001_480_RAR04°02_#####_RU~_EF~01_T~~01_MW~01	AI_MW_T_L_RU_AMEV1	Gebäudeautomationssystem  Raum Temperatur Messwert
+ABF438_04yyzz_R0001_480_RAR04°02_#####_RU~_EF~01_T~~01_MW~01_TL	TL_AN_P_AMEV1	Gebäudeautomationssystem  Raum Temperatur Messwert  Datenaufzeichung
+ABF438_04yyzz_R0001_480_RAR04°02_#####_###_#####_#####_SV~01	SV_ANL_AMEV1	Gebäudeautomationssystem 
+ABF438_04yyzz_R0001_480_RAR04°02_SON01_n00_	BGP_RAR_04°02_SON01	Gebäudeautomationssystem  Sonnenschutz Fassade Nord
+ABF438_04yyzz_R0001_480_RAR04°02_SON02_o00_	BGP_RAR_04°02_SON02	Gebäudeautomationssystem  Sonnenschutz Fassade Ost
+ABF438_04yyzz_R0001_480_RAR04°02_#####_RU~_EF~01_T~~01_	AGG_RAR_04°02_EF_T	Gebäudeautomationssystem  Raum

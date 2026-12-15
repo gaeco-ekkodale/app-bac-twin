@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Gaeco.Graph.Contracts" Version="[0.9.5-dev.3]" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Single source of the selection lists (generated from the AMEV libraries, ontology/README.md). -->
+    <EmbeddedResource Include="..\..\ontology\bactwin-catalog.json" LogicalName="Gaeco.BacTwin.Domain.bactwin-catalog.json" Link="Bactwin\bactwin-catalog.json" />
+  </ItemGroup>
+
+</Project>

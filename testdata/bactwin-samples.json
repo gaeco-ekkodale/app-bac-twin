@@ -1,0 +1,265 @@
+{
+  "description": "BACtwin test data (PBI 9823): data points of the AMEV example (library 1, sheet 4.1) mapped to the ekkodale Headquarter of the local-e2e test instance, and one invalid example per check of UC-6 2.10. Used by tools/e2e_local.py; the field values are the form fields of the service (DataPointInput). Orts-BAS: building code 1 (IBPDI), mounting location storey + room, information source.",
+  "building": "ekkodale Headquarter",
+  "valid": [
+    {
+      "name": "Raumtemperatur Raum 1 (Raumbediengerät, Temperatur-Messwert)",
+      "target": {
+        "storey": "Ebene 0",
+        "space": "1"
+      },
+      "input": {
+        "ortsBlocks": [
+          "1",
+          "000001",
+          "R0001"
+        ],
+        "gewerk": "480",
+        "anlage": "RAR",
+        "anlageNr": 4,
+        "teilanlageNr": 1,
+        "medium": "RU",
+        "position": "~",
+        "aggregat": "RBG",
+        "aggregatNr": 1,
+        "betriebsmittel": "T~~",
+        "betriebsmittelNr": 1,
+        "funktion": "MW~",
+        "funktionNr": 1,
+        "objectType": "AI",
+        "deviceInstance": 1001,
+        "objectInstance": 1,
+        "objectTemplate": "AI_MW_T_L_RU_AMEV1",
+        "description": "Raumtemperatur Raum 1",
+        "baugruppe": "TME",
+        "baugruppeNr": 1
+      }
+    },
+    {
+      "name": "Präsenzmelder Raum 1 mit Datenaufzeichnung",
+      "target": {
+        "storey": "Ebene 0",
+        "space": "1"
+      },
+      "input": {
+        "ortsBlocks": [
+          "1",
+          "000001",
+          "R0001"
+        ],
+        "gewerk": "480",
+        "anlage": "RAR",
+        "anlageNr": 4,
+        "teilanlageNr": 1,
+        "medium": "RU",
+        "position": "~",
+        "aggregat": "EF~",
+        "aggregatNr": 1,
+        "betriebsmittel": "PAE",
+        "betriebsmittelNr": 1,
+        "funktion": "RM~",
+        "funktionNr": 1,
+        "erweiterung": "TL",
+        "objectType": "TL",
+        "deviceInstance": 1001,
+        "objectInstance": 2,
+        "objectTemplate": "TL_AN_C_AMEV1",
+        "description": "Präsenz Raum 1 Trendlog",
+        "baugruppe": "GBG",
+        "baugruppeNr": 1
+      },
+      "expectWarnings": [
+        "baugruppe"
+      ]
+    },
+    {
+      "name": "Tür Endschalter Rückmeldung (an einer Tür)",
+      "target": {
+        "storey": "Ebene 0",
+        "elementClass": "IfcDoor"
+      },
+      "input": {
+        "ortsBlocks": [
+          "1",
+          "00TUR1",
+          "R0001"
+        ],
+        "gewerk": "480",
+        "anlage": "RAR",
+        "anlageNr": 4,
+        "teilanlageNr": 1,
+        "aggregat": "TUR",
+        "aggregatNr": 1,
+        "betriebsmittel": "GS~",
+        "betriebsmittelNr": 1,
+        "funktion": "RMA",
+        "funktionNr": 1,
+        "objectType": "BI",
+        "deviceInstance": 1002,
+        "objectInstance": 1,
+        "objectTemplate": "BI_RM_AMEV1",
+        "description": "Tür Endschalter Rückmeldung"
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "check": "Syntax Orts-BAS (Zeichen)",
+      "field": "ortsBlocks.1",
+      "code": "characters",
+      "patch": {
+        "ortsBlocks": [
+          "1",
+          "EG.01",
+          "R0001"
+        ]
+      }
+    },
+    {
+      "check": "Syntax Orts-BAS (Trennzeichen)",
+      "field": "ortsBlocks.0",
+      "code": "separator",
+      "patch": {
+        "ortsBlocks": [
+          "1_A",
+          "000001",
+          "R0001"
+        ]
+      }
+    },
+    {
+      "check": "Orts-BAS gegen Betreibervorgabe (Länge)",
+      "field": "ortsBlocks.2",
+      "code": "length",
+      "patch": {
+        "ortsBlocks": [
+          "1",
+          "000001",
+          "R00001"
+        ]
+      }
+    },
+    {
+      "check": "Orts-BAS gegen Betreibervorgabe (Pflicht)",
+      "field": "ortsBlocks.1",
+      "code": "required",
+      "patch": {
+        "ortsBlocks": [
+          "1",
+          null,
+          "R0001"
+        ]
+      }
+    },
+    {
+      "check": "Orts-BAS passt zum Graph-Ort (Warnung)",
+      "field": "ortsBlocks.0",
+      "code": "location",
+      "severity": "Warning",
+      "patch": {
+        "ortsBlocks": [
+          "ABF438",
+          "000001",
+          "R0001"
+        ]
+      }
+    },
+    {
+      "check": "Wert in Enum",
+      "field": "funktion",
+      "code": "unknown",
+      "patch": {
+        "funktion": "XY~"
+      }
+    },
+    {
+      "check": "Status nicht mehr verwenden (Warnung)",
+      "field": "baugruppe",
+      "code": "deprecated",
+      "severity": "Warning",
+      "patch": {
+        "baugruppe": "GBG",
+        "baugruppeNr": 1
+      }
+    },
+    {
+      "check": "Nummernbereich",
+      "field": "anlageNr",
+      "code": "range",
+      "patch": {
+        "anlageNr": 100
+      }
+    },
+    {
+      "check": "Pflichtblock",
+      "field": "funktion",
+      "code": "required",
+      "patch": {
+        "funktion": null
+      }
+    },
+    {
+      "check": "Medium/Position (festes Kürzel)",
+      "field": "position",
+      "code": "fixedMedium",
+      "patch": {
+        "medium": "SRV",
+        "position": "V"
+      }
+    },
+    {
+      "check": "Medium/Position nicht gelistet (Warnung)",
+      "field": "position",
+      "code": "unlisted",
+      "severity": "Warning",
+      "patch": {
+        "medium": "HZ",
+        "position": "B"
+      }
+    },
+    {
+      "check": "Wertebereich BACnet",
+      "field": "deviceInstance",
+      "code": "range",
+      "patch": {
+        "deviceInstance": 4194303
+      }
+    },
+    {
+      "check": "Objekttyp <-> Erweiterung",
+      "field": "objectType",
+      "code": "extension",
+      "patch": {
+        "erweiterung": "TL",
+        "objectType": "AI"
+      }
+    },
+    {
+      "check": "Objekttyp <-> Template",
+      "field": "objectTemplate",
+      "code": "objectType",
+      "patch": {
+        "objectType": "BI",
+        "objectTemplate": "AI_MW_T_L_RU_AMEV1"
+      }
+    },
+    {
+      "check": "BAS eindeutig im Portfolio",
+      "field": "bas",
+      "code": "duplicate",
+      "afterSave": 0,
+      "patch": {
+        "objectInstance": 99
+      }
+    },
+    {
+      "check": "BACnet-Adresse eindeutig",
+      "field": "objectInstance",
+      "code": "duplicate",
+      "afterSave": 0,
+      "patch": {
+        "funktionNr": 9
+      }
+    }
+  ]
+}

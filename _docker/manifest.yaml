@@ -1,0 +1,33 @@
+# Copyright (c) 2025 Ekkodale GmbH. All rights reserved.
+#
+# This file is part of the gaeco platform system.
+#
+# Use of this file is governed by the terms of the license
+# in LICENSE.md at the root of this repository.
+# Unauthorized copying, modification, distribution, or use of this file,
+# via any medium, is strictly prohibited except as expressly permitted
+# under that license.
+
+packageId: app-bac-twin
+version: 1.0.0
+name: BACtwin
+description: "Gaeco BACtwin - links BACnet data points, addressed by the AMEV BACtwin user addressing key (BAS), to buildings, storeys, spaces and elements of the graph (mont:BACtwinDataPoint, mont:isAbout). Menu entry: BACtwin."
+dockerComposeFile: "docker-compose.yml"
+envSchemaFile: ".env.schema.yaml"
+iconFile: "bactwin.svg"
+readmeFile: "README.md"
+documentationUrl: "https://github.com/gaeco-ekkodale/app-bac-twin/tree/main/docs"
+repositoryUrl: "https://github.com/gaeco-ekkodale/app-bac-twin"
+isPrivate: true
+# The models the platform installs with the package (S3); the registry keeps only declared files.
+packageFiles:
+  - name: gaeco/mont-bactwin.ttl
+    description: "Ontologie mont-bactwin: mont:BACtwinDataPoint und mont:isAbout zu Gebäude, Geschoss, Raum und Bauteil."
+  - name: gaeco/mont-bactwin.guideline
+    description: "Guideline der Klassifizierung mont#BACtwinDataPoint mit den AMEV-Auswahllisten."
+tags:
+  - gaeco
+  - bactwin
+  - bacnet
+  - amev
+  - ifc

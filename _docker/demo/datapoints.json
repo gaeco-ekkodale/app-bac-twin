@@ -1,0 +1,129 @@
+{
+  "building": "ekkodale Headquarter",
+  "dataPoints": [
+    {
+      "name": "Raumtemperatur Raum 1 (Raumbediengerät, Temperatur-Messwert)",
+      "target": {
+        "storey": "Ebene 0",
+        "space": "1"
+      },
+      "input": {
+        "gewerk": "480",
+        "anlage": "RAR",
+        "anlageNr": 4,
+        "teilanlageNr": 1,
+        "medium": "RU",
+        "position": "~",
+        "aggregat": "RBG",
+        "aggregatNr": 1,
+        "betriebsmittel": "T~~",
+        "betriebsmittelNr": 1,
+        "funktion": "MW~",
+        "funktionNr": 1,
+        "objectType": "AI",
+        "deviceInstance": 1001,
+        "objectInstance": 1,
+        "objectTemplate": "AI_MW_T_L_RU_AMEV1",
+        "description": "Raumtemperatur Raum 1",
+        "baugruppe": "TME",
+        "baugruppeNr": 1,
+        "ortsBlocks": [
+          null,
+          null,
+          "R0001"
+        ]
+      }
+    },
+    {
+      "name": "Präsenzmelder Raum 1 mit Datenaufzeichnung",
+      "target": {
+        "storey": "Ebene 0",
+        "space": "1"
+      },
+      "input": {
+        "gewerk": "480",
+        "anlage": "RAR",
+        "anlageNr": 4,
+        "teilanlageNr": 1,
+        "medium": "RU",
+        "position": "~",
+        "aggregat": "EF~",
+        "aggregatNr": 1,
+        "betriebsmittel": "PAE",
+        "betriebsmittelNr": 1,
+        "funktion": "RM~",
+        "funktionNr": 1,
+        "erweiterung": "TL",
+        "objectType": "TL",
+        "deviceInstance": 1001,
+        "objectInstance": 2,
+        "objectTemplate": "TL_AN_C_AMEV1",
+        "description": "Präsenz Raum 1 Trendlog",
+        "baugruppe": "GBG",
+        "baugruppeNr": 1,
+        "ortsBlocks": [
+          null,
+          null,
+          "R0001"
+        ]
+      }
+    },
+    {
+      "name": "Tür Endschalter Rückmeldung (an einer Tür)",
+      "target": {
+        "storey": "Ebene 0",
+        "elementClass": "IfcDoor"
+      },
+      "input": {
+        "gewerk": "480",
+        "anlage": "RAR",
+        "anlageNr": 4,
+        "teilanlageNr": 1,
+        "aggregat": "TUR",
+        "aggregatNr": 1,
+        "betriebsmittel": "GS~",
+        "betriebsmittelNr": 1,
+        "funktion": "RMA",
+        "funktionNr": 1,
+        "objectType": "BI",
+        "deviceInstance": 1002,
+        "objectInstance": 1,
+        "objectTemplate": "BI_RM_AMEV1",
+        "description": "Tür Endschalter Rückmeldung",
+        "ortsBlocks": [
+          null,
+          "00TUR1",
+          "R0001"
+        ]
+      }
+    }
+  ],
+  "roomTemperature": {
+    "description": "Raumtemperatur Raum {space}",
+    "firstObjectInstance": 101,
+    "input": {
+      "gewerk": "480",
+      "anlage": "RAR",
+      "anlageNr": 4,
+      "teilanlageNr": 1,
+      "medium": "RU",
+      "position": "~",
+      "aggregat": "RBG",
+      "aggregatNr": 1,
+      "betriebsmittel": "T~~",
+      "betriebsmittelNr": 1,
+      "funktion": "MW~",
+      "funktionNr": 1,
+      "objectType": "AI",
+      "deviceInstance": 1001,
+      "objectTemplate": "AI_MW_T_L_RU_AMEV1",
+      "baugruppe": "TME",
+      "baugruppeNr": 1,
+      "ortsBlocks": [
+        null,
+        null,
+        "R0001"
+      ]
+    }
+  }
+}
