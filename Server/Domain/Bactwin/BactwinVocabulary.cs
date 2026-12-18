@@ -51,7 +51,7 @@ public static class BactwinVocabulary
 
     /// <summary>
     /// The display name of the node. Without it the InstanceService names the node after a related
-    /// node, i.e. after the room or the door the data point is about (AASX, PBI 9792).
+    /// node, i.e. after the room or the door the data point is about (as in AASX).
     /// </summary>
     public const string Name = "https://gaeco.ekkodale.com/ontology/mont/BACtwinDataPoint/Name";
 

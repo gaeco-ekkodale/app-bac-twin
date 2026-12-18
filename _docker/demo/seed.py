@@ -8,16 +8,18 @@
 # via any medium, is strictly prohibited except as expressly permitted
 # under that license.
 
-"""Demo data of BACtwin: BACnet data points in the ekkodale Headquarter.
+"""Demo data of BACtwin: BACnet data points in the demo building (Medical Clinic).
 
-Run by start.bat demo (and Gaeco start-all.bat) after the core demo seed of gaeco-ext.
+Run by start.bat demo after the core demo seed of gaeco.
 
 1. Rights of the group Admin in the demo use case: Write on every property of mont:BACtwinDataPoint.
 2. The data points of datapoints.json, saved through the app as a user saves the form: the AMEV examples in
-   room 1 and at a door of Ebene 0, and a room temperature in every other room of the IFC model. The Orts-BAS
-   blocks left empty there take the app's suggestion (building, storey and room). A data point the app lists at
-   its place already is skipped (its node id is UUIDv5 of the BAS). Waits until the event router applied each
-   batch; a batch that does not arrive (e.g. the router got it before the rights) is sent again.
+   room 1A01 and at a door of the First Floor, and a room temperature in the next rooms of that storey (by
+   name; the Clinic's architecture and HVAC models hold the same rooms, each name counts once). The building
+   block of the Orts-BAS takes the app's suggestion (building code), the mounting location is the room name.
+   A data point the app lists at its place already is skipped (its node id is UUIDv5 of the BAS). Waits until
+   the event router applied each batch; a batch that does not arrive (e.g. the router got it before the
+   rights) is sent again.
 """
 import json
 import os
@@ -28,6 +30,7 @@ from urllib.parse import quote
 
 import gaeco_demo as g
 
+BUILDING = g.DEMO_BUILDING
 APP = os.environ.get("BACTWIN_URL", "http://bac-twin-server").rstrip("/")
 DATA = json.loads((Path(__file__).resolve().parent / "datapoints.json").read_text(encoding="utf-8"))
 DATA_POINT = "https://gaeco.ekkodale.com/ontology/mont#BACtwinDataPoint"
@@ -73,19 +76,19 @@ def rights_file(admin):
         {"classificationId": DATA_POINT, "propertyId": p["id"], "name": p.get("name"), "right": "Write"} for p in properties]}
 
 
-def hq_tree(app):
-    """The building tree of the HQ with its IFC model, once BACtwin's projection has it."""
+def building_tree(app):
+    """The building tree of the demo building with its IFC models, once BACtwin's projection has it."""
     def attempt():
         status, buildings = app.call("GET", "/buildings")
         if status != 200:
             return "wait", f"GET /api/buildings: HTTP {status} {g.short(buildings)}"
-        match = next((b for b in buildings if b.get("name") == DATA["building"] and b.get("ifcBuildings")), None)
+        match = next((b for b in buildings if b.get("name") == BUILDING and b.get("ifcBuildings")), None)
         if match is None:
-            return "wait", f"no {DATA['building']} with an IFC model in BACtwin yet"
+            return "wait", f"no {BUILDING} with an IFC model in BACtwin yet"
         tree = app.get(f"/buildings/{match['id']}/tree")
         return tree if tree.get("storeys") else ("wait", "its IFC model has no storey in BACtwin yet")
 
-    return g.wait_until(f"the IFC model of {DATA['building']} in BACtwin", attempt)
+    return g.wait_until(f"the IFC model of {BUILDING} in BACtwin", attempt)
 
 
 def target_of(tree, target):
@@ -107,17 +110,28 @@ def planned(tree):
             g.log(f"  {point['name']}: the IFC model has no {' / '.join(point['target'].values())}, skipped")
             continue
         rows.append((point["name"], target, point["input"]))
-        used.add(target)
+        used.add(point["target"].get("space"))
     room = DATA["roomTemperature"]
     instance = room["firstObjectInstance"]
-    for storey in tree["storeys"]:
-        for space in sorted(storey["spaces"], key=lambda s: (len(s["name"]), s["name"])):
-            if space["id"] in used:
-                continue
-            description = room["description"].format(space=space["name"])
-            rows.append((description, space["id"], {**room["input"], "objectInstance": instance, "description": description}))
-            instance += 1
+    spaces = sorted((s for storey in tree["storeys"] if storey["name"] == room["storey"] for s in storey["spaces"]),
+                    key=lambda s: s["name"])
+    for space in spaces:
+        if instance - room["firstObjectInstance"] >= room["rooms"]:
+            break
+        if space["name"] in used:
+            continue
+        used.add(space["name"])
+        description = room["description"].format(space=space["name"])
+        blocks = [location_code(space["name"]) if i == 1 else block for i, block in enumerate(room["input"]["ortsBlocks"])]
+        rows.append((description, space["id"], {**room["input"], "objectInstance": instance, "description": description,
+                                                "ortsBlocks": blocks}))
+        instance += 1
     return rows
+
+
+def location_code(space_name):
+    """The mounting location block of the Orts-BAS: the room name, letters and digits only, at most 6."""
+    return "".join(c for c in space_name.upper() if c.isascii() and c.isalnum())[:6]
 
 
 def form_input(app, target, values):
@@ -175,13 +189,13 @@ def main():
     use_case = g.use_case_id(admin)
     g.wait_for_http("the BACtwin server", f"{APP}/health")
     app = App(admin, use_case)
-    g.log(f"Demo data of BACtwin in '{g.USE_CASE}' for {DATA['building']}.")
+    g.log(f"Demo data of BACtwin in '{g.USE_CASE}' for {BUILDING}.")
 
     g.log("[1/2] Rights of the group Admin on BACtwin data points")
     g.import_rights(admin, use_case, rights_file(admin))
 
     g.log("[2/2] Data points")
-    rows = planned(hq_tree(app))
+    rows = planned(building_tree(app))
     for attempt in range(1, SEND_ATTEMPTS + 1):
         batches = [batch for name, target, values in rows if (batch := save(app, name, target, values))]
         if not batches:
@@ -195,10 +209,10 @@ def main():
                              "The plugin Event Router shows whether they were rejected and why.")
         g.log(f"  {len(missing)} batches not applied, sending what is missing again")
 
-    tree = app.get(f"/buildings/{hq_tree(app)['id']}/tree")
+    tree = app.get(f"/buildings/{building_tree(app)['id']}/tree")
     count = len(data_point_ids(tree))
-    g.log(f"  {DATA['building']}: {count} of the {len(rows)} demo data points in the building tree")
-    g.log("Done. Open http://localhost:5000, app BACtwin, building ekkodale Headquarter.")
+    g.log(f"  {BUILDING}: {count} of the {len(rows)} demo data points in the building tree")
+    g.log(f"Done. Open http://localhost:5000, app BACtwin, building {BUILDING}.")
 
 
 if __name__ == "__main__":

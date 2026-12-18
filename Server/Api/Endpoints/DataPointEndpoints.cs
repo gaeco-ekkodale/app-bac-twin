@@ -76,7 +76,7 @@ public sealed class CheckDataPointEndpoint(DataPointService dataPoints) : Endpoi
     public override void Configure()
     {
         Post("targets/{targetId}/datapoints/check");
-        Summary(s => s.Summary = "Live check of the form (UC-6 2.10): resulting BAS, node id, errors and warnings per field.");
+        Summary(s => s.Summary = "Live check of the form: resulting BAS, node id, errors and warnings per field.");
     }
 
     public override async Task HandleAsync(DataPointRequest req, CancellationToken ct)

@@ -61,9 +61,8 @@ services:
       Database__Name: bactwin
       Database__User: bactwin
       Database__Password: ${BACTWIN_POSTGRES_PASSWORD}
-      # Keycloak - issuer (token "iss", public address) and metadata/JWKS address stay separate
-      # (local-e2e FINDINGS F1): ServerUrl is where the service fetches the metadata from,
-      # Authority the issuer it accepts.
+      # Keycloak - issuer (token "iss", public address) and metadata/JWKS address stay separate:
+      # ServerUrl is where the service fetches the metadata from, Authority the issuer it accepts.
       Keycloak__ServerUrl: https://${KEYCLOAK_SERVER_HOSTNAME}
       Keycloak__Realm: ${KEYCLOAK_REALM}
       Keycloak__Authority: https://${KEYCLOAK_SERVER_HOSTNAME}/realms/${KEYCLOAK_REALM}

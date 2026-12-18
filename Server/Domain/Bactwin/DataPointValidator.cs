@@ -41,7 +41,7 @@ public sealed record ValidationResult(ComposedBas Bas, Guid NodeId, IReadOnlyLis
 }
 
 /// <summary>
-/// The field checks of UC-6 2.10. The event router does not check values (every value is a string), so
+/// The field checks of the data point form. The event router does not check values (every value is a string), so
 /// everything a BACtwin node must satisfy is checked here, before sending.
 /// </summary>
 public static class DataPointValidator
@@ -52,7 +52,7 @@ public static class DataPointValidator
     /// <summary>The free texts (description, endpoint) are node values of the graph, not documents.</summary>
     public const int MaxTextLength = 255;
 
-    /// <summary>Extension block -> the BACnet object type the referenced object must have (UC-6 2.10).</summary>
+    /// <summary>Extension block -> the BACnet object type the referenced object must have.</summary>
     private static readonly Dictionary<string, string> ExtensionObjectType = new(StringComparer.Ordinal)
     {
         ["TL"] = "TL",
@@ -259,7 +259,7 @@ public static class DataPointValidator
             return;
         }
 
-        // Decision 2026-10-28 (UC-6 9.4): every medium x position is allowed, combinations AMEV does not
+        // Every medium x position is allowed, combinations AMEV does not
         // list are flagged.
         var listed = catalog.ListedPositions(input.Medium);
         if (input.Position != "~" && !listed.Contains(input.Position))

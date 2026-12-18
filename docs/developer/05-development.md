@@ -14,8 +14,9 @@ dotnet test Gaeco.BacTwin.sln                            # from the repository r
 `localhost:9092` and Keycloak on `localhost:9345`. Migrations run at startup; a new one:
 `cd Server && dotnet tool restore && dotnet ef migrations add <Name> -p Infrastructure -s Api -o Migrations`.
 
-The `Gaeco.*` packages come from the gaeco feed (`nuget.config`); the Docker build gets it as the
-secret `_docker/nuget.config`.
+The `Gaeco.*` packages come from the gaeco feed (GitHub Packages, token with `read:packages`) in
+`_docker/nuget.config`: the Docker build gets it as the secret `nugetconfig`, a local restore with
+`dotnet restore --configfile _docker/nuget.config`.
 
 ## Client alone
 
@@ -39,7 +40,6 @@ with `ASPNETCORE_ENVIRONMENT=Development` and `Keycloak__RequireAuthentication=f
 | `_docker/demo/` | the demo seed of `start.bat demo` (`seed.py`, `datapoints.json`) |
 | `tools/seed-bactwin.py` | `python -I tools/seed-bactwin.py`: gives the group Admin in use case `Demo` Write on the data point and Read on the places |
 | `tools/e2e_import.py` | `python -I tools/e2e_import.py <list.xlsx>`: preview, import, re-import and taking back against the local platform |
-| `tools/e2e_local.py` | end-to-end walk of the form path against the local platform; parts of it still read the topic `ekkodale.gaeco.graph.public.changes` and `/api/dead-letters`, which no longer exist |
 | `tools/BactwinCatalog/`, `tools/MontBactwin/`, `tools/MontBactwinGuideline/` | generators of the catalog, the ontology and the guideline: [../../ontology/README.md](../../ontology/README.md) |
 
 ## Troubleshooting

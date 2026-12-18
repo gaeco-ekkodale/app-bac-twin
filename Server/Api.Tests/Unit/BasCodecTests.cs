@@ -12,7 +12,7 @@ using Gaeco.BacTwin.Domain.Bactwin;
 
 namespace Gaeco.BacTwin.Api.Tests.Unit;
 
-/// <summary>T1 (UC-6 10.2): the BAS of AMEV library 1, sheet 4.1 are split and composed again unchanged.</summary>
+/// <summary>The BAS of AMEV library 1, sheet 4.1 are split and composed again unchanged.</summary>
 public class BasCodecTests
 {
     private static readonly BactwinCatalog Catalog = BactwinCatalog.Default;
@@ -62,7 +62,7 @@ public class BasCodecTests
 
         bas.OrtsBas.ShouldBe("ABF438_04yyzz_R0001");
         bas.FunktionsBas.ShouldBe("480_RAR04°01_#####_RU~_EF~01_PAE01_RM~01_TL");
-        bas.Bas.Length.ShouldBe(63); // UC-6 2.6: "Gesamt-BAS im Beispiel: 63 Stellen"
+        bas.Bas.Length.ShouldBe(63); // the complete BAS of the example has 63 characters
     }
 
     [Fact]

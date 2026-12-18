@@ -14,7 +14,7 @@ using Gaeco.BacTwin.Domain.Models;
 
 namespace Gaeco.BacTwin.Api.Tests.Unit;
 
-/// <summary>The structure of the ekkodale HQ model as it arrives on the 2-Building state topic.</summary>
+/// <summary>The structure of an IFC model as it arrives on the 2-Building state topic.</summary>
 public class BuildingTreeBuilderTests
 {
     private const string Ifc = "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/";
@@ -33,15 +33,15 @@ public class BuildingTreeBuilderTests
     private void Edge(Guid subject, string relation, Guid @object) =>
         _edges.Add(new GraphEdge { SubjectId = subject, PropertyUri = relation, ObjectId = @object });
 
-    private (Guid Building, Guid IfcBuilding, Guid Door, Guid DataPoint) Hq()
+    private (Guid Building, Guid IfcBuilding, Guid Door, Guid DataPoint) Office()
     {
-        var building = Node("https://ibpdi.org/ontology/2.0/Building", "ekkodale Headquarter");
+        var building = Node("https://ibpdi.org/ontology/2.0/Building", "Musterhaus");
         var project = Node(Ifc + "IfcProject", "2018_01");
         var site = Node(Ifc + "IfcSite", "Default");
-        var ifcBuilding = Node(Ifc + "IfcBuilding", "ekkodale Headquarter");
-        var storey0 = Node(Ifc + "IfcBuildingStorey", "Ebene 0");
-        var storey10 = Node(Ifc + "IfcBuildingStorey", "Ebene 10");
-        var storeyMinus = Node(Ifc + "IfcBuildingStorey", "Ebene -1");
+        var ifcBuilding = Node(Ifc + "IfcBuilding", "Musterhaus");
+        var storey0 = Node(Ifc + "IfcBuildingStorey", "Level 0");
+        var storey10 = Node(Ifc + "IfcBuildingStorey", "Level 10");
+        var storeyMinus = Node(Ifc + "IfcBuildingStorey", "Level -1");
         var space2 = Node(Ifc + "IfcSpace", "2");
         var space10 = Node(Ifc + "IfcSpace", "10");
         var door = Node(Ifc + "IfcDoor", "Haustüre");
@@ -73,13 +73,13 @@ public class BuildingTreeBuilderTests
     [Fact]
     public void Build_FromIbpdiBuilding_FollowsProjectSiteBuildingStoreySpace()
     {
-        var (building, ifcBuilding, door, dataPoint) = Hq();
+        var (building, ifcBuilding, door, dataPoint) = Office();
 
         var tree = BuildingTreeBuilder.Build(new GraphSnapshot(_nodes, _edges), building, Vocabulary)!;
 
-        tree.Name.ShouldBe("ekkodale Headquarter");
+        tree.Name.ShouldBe("Musterhaus");
         tree.IfcBuildings.Single().Id.ShouldBe(ifcBuilding);
-        tree.Storeys.Select(s => s.Name).ShouldBe(["Ebene -1", "Ebene 0", "Ebene 10"]);
+        tree.Storeys.Select(s => s.Name).ShouldBe(["Level -1", "Level 0", "Level 10"]);
 
         var ground = tree.Storeys[1];
         ground.Spaces.Select(s => s.Name).ShouldBe(["2", "10"]);
@@ -98,7 +98,7 @@ public class BuildingTreeBuilderTests
     [Fact]
     public void Build_FromIfcBuilding_Works()
     {
-        var (_, ifcBuilding, _, _) = Hq();
+        var (_, ifcBuilding, _, _) = Office();
 
         var tree = BuildingTreeBuilder.Build(new GraphSnapshot(_nodes, _edges), ifcBuilding, Vocabulary)!;
 
@@ -108,7 +108,7 @@ public class BuildingTreeBuilderTests
     [Fact]
     public void Build_BuildingWithoutModel_HasNoStoreys()
     {
-        var building = Node("https://ibpdi.org/ontology/2.0/Building", "Rondo");
+        var building = Node("https://ibpdi.org/ontology/2.0/Building", "Lindenhof");
 
         var tree = BuildingTreeBuilder.Build(new GraphSnapshot(_nodes, _edges), building, Vocabulary)!;
 

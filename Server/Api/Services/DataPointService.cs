@@ -68,8 +68,8 @@ public sealed class DataPointException(int statusCode, string message, IReadOnly
 }
 
 /// <summary>
-/// Create, edit and remove BACtwin data points (PBIs 9830-9832): form context with the Orts-BAS
-/// proposal, the checks of UC-6 2.10, and one change batch per action into the app's inbox.
+/// Create, edit and remove BACtwin data points: form context with the Orts-BAS
+/// proposal, the checks of the form, and one change batch per action into the app's inbox.
 /// </summary>
 public class DataPointService(
     IProjectionRepository projection,
@@ -173,7 +173,7 @@ public class DataPointService(
             throw new DataPointException(422, "Der Datenpunkt ist nicht konsistent.", check.Issues);
 
         var nodeId = check.NodeId;
-        // A changed BAS deletes the edited node: only ever a data point, never the place or another node (BR-06).
+        // A changed BAS deletes the edited node: only ever a data point, never the place or another node.
         if (editedNodeId is { } replaced && replaced != nodeId
             && (await projection.GetNodeAsync(replaced, cancellationToken))?.ClassificationIdentifier != BactwinVocabulary.DataPoint)
             throw new DataPointException(404, $"Der bearbeitete Datenpunkt {replaced} ist nicht bekannt.");

@@ -12,8 +12,8 @@ namespace Gaeco.BacTwin.Domain.Graph;
 
 /// <summary>
 /// The classification and relation identifiers the building tree is derived from. Bound from the
-/// <c>Graph</c> configuration section; the defaults are what the 2-Building use case of local-e2e
-/// carries.
+/// <c>Graph</c> configuration section; the defaults are the IBPDI and IFC classes
+/// of the platform ontologies.
 /// </summary>
 public sealed class GraphVocabulary
 {

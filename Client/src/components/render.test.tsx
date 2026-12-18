@@ -89,10 +89,10 @@ const context = (dataPoints: DataPointView[]): DataPointContext => ({
     target: node('space-1', 'IfcSpace', '1'),
     portfolio: null,
     portfolioName: 'ekkodale',
-    building: node('b-1', 'Building', 'ekkodale Headquarter'),
+    building: node('b-1', 'Building', 'Musterhaus'),
     buildingCode: '1',
-    ifcBuilding: node('ifc-1', 'IfcBuilding', 'HQ'),
-    storey: node('s-0', 'IfcBuildingStorey', 'Ebene 0'),
+    ifcBuilding: node('ifc-1', 'IfcBuilding', 'Musterhaus'),
+    storey: node('s-0', 'IfcBuildingStorey', 'Level 0'),
     space: node('space-1', 'IfcSpace', '1'),
     element: null,
     portfolioKey: 'default',
@@ -100,7 +100,7 @@ const context = (dataPoints: DataPointView[]): DataPointContext => ({
   specification: spec,
   ortsSuggestions: [
     { label: 'Gebäude-ID', source: 'Gebäude-Code: 1', value: '1' },
-    { label: 'Montageort', source: 'Geschoss + Raum: Ebene 0 / 1', value: '000001' },
+    { label: 'Montageort', source: 'Geschoss + Raum: Level 0 / 1', value: '000001' },
     { label: 'Informationsquelle', source: null, value: 'R0001' },
   ],
   dataPoints,
@@ -132,7 +132,7 @@ describe('what the visitor sees', () => {
     const html = renderPanel(context([dataPoint]))
     const text = visibleText(html)
     expect(text).toContain('Raum 1')
-    expect(text).toContain('ekkodale · ekkodale Headquarter (Gebäude-Code 1) · Ebene 0')
+    expect(text).toContain('ekkodale · Musterhaus (Gebäude-Code 1) · Level 0')
     expect(text).toContain('Raumtemperatur Raum 1')
     expect(text).toContain('Analogeingang 1 · Automationsstation 1001')
     expect(text).toContain('Raum 4, Teilanlage 1 · Raum · Raumbediengerät 1 · Temperatur 1 · Messwert 1')

@@ -99,7 +99,7 @@ export function elementName(name: string | null | undefined): string {
   return unique.join(' · ') || name
 }
 
-/** How a building object is called in headings: "Raum 1", "Ebene 0", "Lüftungsgerät · RLT 1". */
+/** How a building object is called in headings: "Raum 1", "Level 0", "Lüftungsgerät · RLT 1". */
 export function placeName(classification: string | null | undefined, name: string | null | undefined): string {
   const kind = className(classification)
   const local = localName(classification)

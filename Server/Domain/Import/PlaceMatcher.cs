@@ -71,7 +71,7 @@ public static partial class PlaceMatcher
             : new(null, PlaceMatch.None);
     }
 
-    /// <summary>Storey level of a name: <c>U02</c>/<c>2.UG</c> -> -2, <c>EG</c> -> 0, <c>6.OG</c>/<c>OG6</c> -> 6, <c>Ebene -1</c> -> -1.</summary>
+    /// <summary>Storey level of a name: <c>U02</c>/<c>2.UG</c> -> -2, <c>EG</c> -> 0, <c>6.OG</c>/<c>OG6</c> -> 6, <c>Ebene -2</c> -> -2.</summary>
     public static int? Level(string? name)
     {
         if (string.IsNullOrWhiteSpace(name))

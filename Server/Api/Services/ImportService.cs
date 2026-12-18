@@ -80,8 +80,8 @@ public sealed record ImportListItem(
 public sealed record RevokeResult(Guid ImportId, int Removed, int AlreadyGone, int Failed, string? BatchId);
 
 /// <summary>
-/// Mass import of data points from an AKS list (.xlsx). Every row runs through the same checks as the form
-/// (UC-6 2.10); the place of the row is resolved to a node of the selected building, the Orts-BAS is
+/// Mass import of data points from an AKS list (.xlsx). Every row runs through the same checks as the form;
+/// the place of the row is resolved to a node of the selected building, the Orts-BAS is
 /// proposed from that node, the BACnet object instances are assigned per object type. Applying saves
 /// the rows without errors one by one through <see cref="DataPointService"/> and records the import so
 /// that the data points it created can be removed together.

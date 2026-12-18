@@ -27,14 +27,14 @@ const catalog: Catalog = {
 
 const tree: BuildingTree = {
   id: 'b',
-  name: 'HQ',
+  name: 'Musterhaus',
   classificationIdentifier: 'ibpdi',
   dataPointIds: [],
-  ifcBuildings: [{ id: 'ifc', name: 'HQ', ifcGlobalId: null, dataPointIds: ['d1'] }],
+  ifcBuildings: [{ id: 'ifc', name: 'Musterhaus', ifcGlobalId: null, dataPointIds: ['d1'] }],
   storeys: [
     {
       id: 's0',
-      name: 'Ebene 0',
+      name: 'Level 0',
       ifcGlobalId: null,
       dataPointIds: [],
       spaces: [{ id: 'r1', name: '1', ifcGlobalId: null, dataPointIds: ['d2', 'd3'], elements: [] }],

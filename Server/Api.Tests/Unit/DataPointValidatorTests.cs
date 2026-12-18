@@ -12,7 +12,7 @@ using Gaeco.BacTwin.Domain.Bactwin;
 
 namespace Gaeco.BacTwin.Api.Tests.Unit;
 
-/// <summary>The checks of UC-6 2.10 (T2) - one test per check, each with an invalid example.</summary>
+/// <summary>The checks of the data point form - one test per check, each with an invalid example.</summary>
 public class DataPointValidatorTests
 {
     private static readonly BactwinCatalog Catalog = BactwinCatalog.Default;
@@ -45,7 +45,7 @@ public class DataPointValidatorTests
     [Fact]
     public void DeprecatedAbbreviation_IsOnlyAWarning()
     {
-        // GBG is used by the AMEV example itself although marked "nicht mehr verwenden" (UC-6 2.7).
+        // GBG is used by the AMEV example itself although marked "nicht mehr verwenden".
         var result = Check(BasCodecTests.Example() with { Baugruppe = "GBG", BaugruppeNr = 1 });
 
         Single(result, "baugruppe", IssueSeverity.Warning).Code.ShouldBe("deprecated");
@@ -77,7 +77,7 @@ public class DataPointValidatorTests
     [Fact]
     public void UnlistedMediumPosition_IsAWarning()
     {
-        // HZ lists I, R, V, X - "Boden" is not among them (decision 2026-10-28: allowed with warning).
+        // HZ lists I, R, V, X - "Boden" is not among them: allowed with a warning.
         var result = Check(BasCodecTests.Example() with { Medium = "HZ", Position = "B" });
 
         Single(result, "position", IssueSeverity.Warning).Code.ShouldBe("unlisted");
@@ -119,11 +119,11 @@ public class DataPointValidatorTests
         var location = new LocationChain
         {
             Target = new LocationNode(Guid.NewGuid(), "x", "IfcSpace", "1"),
-            BuildingCode = "HQ1",
+            BuildingCode = "MH1",
         };
 
         Single(Check(BasCodecTests.Example(), location: location), "ortsBlocks.0", IssueSeverity.Warning).Code.ShouldBe("location");
-        Check(BasCodecTests.Example() with { OrtsBlocks = ["HQ1", "04yyzz", "R0001"] }, location: location)
+        Check(BasCodecTests.Example() with { OrtsBlocks = ["MH1", "04yyzz", "R0001"] }, location: location)
             .Issues.ShouldNotContain(i => i.Code == "location");
     }
 

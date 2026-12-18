@@ -21,7 +21,7 @@ public enum SaveStatus
     /// <summary>Values of the existing node changed.</summary>
     Updated,
 
-    /// <summary>The BAS changed: new node (new UUIDv5), old node removed (decision 2026-10-28, UC-6 A2).</summary>
+    /// <summary>The BAS changed: new node (new UUIDv5), old node removed.</summary>
     Replaced,
 
     /// <summary>Nothing differs from the graph: no event.</summary>
@@ -53,7 +53,7 @@ public sealed record SavePlan(SaveStatus Status, Guid NodeId, IReadOnlyList<Inbo
 /// Turns a checked form into inbox events: <c>NodeUpserted</c> with the changed values only (null:
 /// the field is empty), then <c>RelationUpserted</c> <c>mont:isAbout</c> if the link is missing. When
 /// the BAS changed, the old node and its links are withdrawn in the same batch. Only the data point
-/// node is ever written; the building object at the other end of the link is not touched (BR-06).
+/// node is ever written; the building object at the other end of the link is not touched.
 /// </summary>
 public static class DataPointPlanner
 {

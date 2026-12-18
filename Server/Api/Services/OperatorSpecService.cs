@@ -20,9 +20,8 @@ namespace Gaeco.BacTwin.Api.Services;
 public sealed record PortfolioSpec(string PortfolioKey, string? PortfolioName, bool Stored, OperatorSpecification Specification);
 
 /// <summary>
-/// The operator specification per portfolio (PBI 9829), stored in the app database (decision
-/// 2026-10-28). A portfolio without its own specification uses the default one, and the default
-/// is the AMEV example of library 1, sheet 4.1, until someone stores another.
+/// The operator specification per portfolio, stored in the app database. A portfolio without its
+/// own specification uses the default one, and the default is the AMEV example of library 1, sheet 4.1, until someone stores another.
 /// </summary>
 public class OperatorSpecService(
     IOperatorSpecRepository specs,

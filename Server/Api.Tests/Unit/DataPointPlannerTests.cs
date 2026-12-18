@@ -14,7 +14,7 @@ using Gaeco.Graph.Contracts;
 
 namespace Gaeco.BacTwin.Api.Tests.Unit;
 
-/// <summary>T3 (idempotent upsert, no duplicates) and T5 (no event for another node) of UC-6 10.2.</summary>
+/// <summary>Idempotent upsert without duplicates, and no event for another node.</summary>
 public class DataPointPlannerTests
 {
     private static readonly Guid UseCase = Guid.Parse("413e3104-521f-4326-b138-398d2c77cb0c");

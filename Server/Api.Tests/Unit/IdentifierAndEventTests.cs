@@ -78,10 +78,10 @@ public class IdentifierAndEventTests
         var properties = new Dictionary<string, string>
         {
             ["https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/Name"] = " Tür 1 ",
-            ["https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/GlobalId"] = "013Hjg3znA3ePmEwB5u$35",
+            ["https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/GlobalId"] = "0MusterTuer00000000001",
         };
         NodeValues.Name(properties).ShouldBe("Tür 1");
-        NodeValues.IfcGlobalId(properties).ShouldBe("013Hjg3znA3ePmEwB5u$35");
+        NodeValues.IfcGlobalId(properties).ShouldBe("0MusterTuer00000000001");
         NodeValues.Name(new Dictionary<string, string> { [BactwinVocabulary.Name] = "BAS" }).ShouldBe("BAS");
     }
 }

@@ -11,7 +11,7 @@
 import type { Issue } from '../types'
 
 /**
- * What to do about a check result (UC-6 2.10), in addition to the service's message, which says what is
+ * What to do about a check result of the form, in addition to the service's message, which says what is
  * wrong. Keyed by the issue code of the service; null when the message says it all.
  */
 export function issueTip(issue: Issue): string | null {

@@ -1,11 +1,11 @@
 {
-  "description": "BACtwin test data (PBI 9823): data points of the AMEV example (library 1, sheet 4.1) mapped to the ekkodale Headquarter of the local-e2e test instance, and one invalid example per check of UC-6 2.10. Used by tools/e2e_local.py; the field values are the form fields of the service (DataPointInput). Orts-BAS: building code 1 (IBPDI), mounting location storey + room, information source.",
-  "building": "ekkodale Headquarter",
+  "description": "BACtwin test data: data points of the AMEV example (library 1, sheet 4.1) mapped to an invented building Musterhaus, and one invalid example per check of the data point form. The field values are the form fields of the service (DataPointInput). Orts-BAS: building code 1 (IBPDI), mounting location storey + room, information source.",
+  "building": "Musterhaus",
   "valid": [
     {
       "name": "Raumtemperatur Raum 1 (Raumbediengerät, Temperatur-Messwert)",
       "target": {
-        "storey": "Ebene 0",
+        "storey": "Level 0",
         "space": "1"
       },
       "input": {
@@ -38,7 +38,7 @@
     {
       "name": "Präsenzmelder Raum 1 mit Datenaufzeichnung",
       "target": {
-        "storey": "Ebene 0",
+        "storey": "Level 0",
         "space": "1"
       },
       "input": {
@@ -75,7 +75,7 @@
     {
       "name": "Tür Endschalter Rückmeldung (an einer Tür)",
       "target": {
-        "storey": "Ebene 0",
+        "storey": "Level 0",
         "elementClass": "IfcDoor"
       },
       "input": {

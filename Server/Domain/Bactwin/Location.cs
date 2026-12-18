@@ -18,7 +18,7 @@ namespace Gaeco.BacTwin.Domain.Bactwin;
 public sealed record LocationNode(Guid Id, string ClassificationIdentifier, string Classification, string? Name);
 
 /// <summary>
-/// The parent chain of a selected building object, as far as the graph knows it (UC-6 2.9):
+/// The parent chain of a selected building object, as far as the graph knows it:
 /// <c>ibpdi:Portfolio -&gt; ibpdi:Building -&gt; IfcBuilding -&gt; IfcBuildingStorey -&gt; IfcSpace -&gt; element</c>.
 /// These values are not BAS-conform; they are only the starting point of the Orts-BAS.
 /// </summary>
@@ -98,7 +98,7 @@ public static partial class OrtsBasSuggester
         return s.Length > block.MaxLength ? s[..block.MaxLength] : s;
     }
 
-    /// <summary>"Ebene 0" -> "00", "4.OG" -> "04", "Ebene -1" -> "U1"; otherwise the name.</summary>
+    /// <summary>"Ebene 2" -> "02", "4.OG" -> "04", "Ebene -2" -> "U2"; otherwise the name.</summary>
     public static string? StoreyCode(string? storeyName)
     {
         if (storeyName is null)

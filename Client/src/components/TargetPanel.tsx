@@ -37,7 +37,7 @@ const settled = (a: Awaiting, data: DataPointContext | undefined) =>
 
 type Mode = { kind: 'list' } | { kind: 'new' } | { kind: 'edit'; dataPoint: DataPointView }
 
-/** Where the object sits: "ekkodale · ekkodale Headquarter (Gebäude-Code 1) · Ebene 0". */
+/** Where the object sits: "ekkodale · Musterhaus (Gebäude-Code 1) · Level 0". */
 function whereText(loc: LocationChain): string {
   const target = loc.target.id
   const building = loc.building?.name ?? loc.ifcBuilding?.name

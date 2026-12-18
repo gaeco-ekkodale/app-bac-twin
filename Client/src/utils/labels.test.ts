@@ -26,9 +26,9 @@ describe('labels', () => {
   it('calls building objects as people do', () => {
     expect(placeName('IfcSpace', '1')).toBe('Raum 1')
     expect(placeName('IfcSpace', 'Raum 2.14')).toBe('Raum 2.14')
-    expect(placeName('IfcBuildingStorey', 'Ebene 0')).toBe('Ebene 0')
+    expect(placeName('IfcBuildingStorey', 'Level 0')).toBe('Level 0')
     expect(placeName('IfcBuildingStorey', '1')).toBe('Geschoss 1')
-    expect(placeName('IfcBuilding', 'ekkodale Headquarter')).toBe('ekkodale Headquarter')
+    expect(placeName('IfcBuilding', 'Musterhaus')).toBe('Musterhaus')
     expect(placeName('IfcUnitaryEquipment', 'Lüftungsgerät:RLT 1:2449829')).toBe('Lüftungsgerät · RLT 1')
     expect(placeName('IfcSpace', null)).toBe('Raum')
   })

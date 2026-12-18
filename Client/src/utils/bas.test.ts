@@ -49,7 +49,7 @@ const ortsBlocks: OrtsBlock[] = [
   { label: 'Informationsquelle', maxLength: 5, fixedLength: false, characters: 'A-Za-z0-9', required: true, source: 'Free', default: 'R0001' },
 ]
 
-// The AMEV example of testdata/bactwin-samples.json: room temperature in room 1 of the ekkodale Headquarter.
+// The AMEV example of testdata/bactwin-samples.json: room temperature in room 1 of the Musterhaus.
 const roomTemperature: DataPointInput = {
   ...emptyInput(3),
   ortsBlocks: ['1', '000001', 'R0001'],
@@ -132,7 +132,7 @@ describe('explainBas', () => {
   it('says where an Orts-BAS block came from, and marks what the user changed or left empty', () => {
     const suggestions = [
       { label: 'Gebäude-ID', source: 'Gebäude-Code: 1', value: '1' },
-      { label: 'Montageort', source: 'Geschoss + Raum: Ebene 0 / 1', value: '000001' },
+      { label: 'Montageort', source: 'Geschoss + Raum: Level 0 / 1', value: '000001' },
       { label: 'Informationsquelle', source: null, value: 'R0001' },
     ]
     const input = { ...roomTemperature, ortsBlocks: ['1', 'EG01', null] }

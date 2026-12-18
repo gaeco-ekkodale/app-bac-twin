@@ -8,11 +8,11 @@
 # via any medium, is strictly prohibited except as expressly permitted
 # under that license.
 
-"""End-to-end check of the mass import (PBI 9837) against the local-e2e stack.
+"""End-to-end check of the mass import against a local gaeco stack.
 
 Run: python -I tools/e2e_import.py <AKS list .xlsx> [--keep]   (stdlib only)
 
-Preview, import into the ekkodale Headquarter, confirmation in the graph, the same import again
+Preview, import into the demo building (BACTWIN_BUILDING, default Medical Clinic), confirmation in the graph, the same import again
 (nothing changes), taking the import back (its data points disappear, the sample data points stay).
 --keep leaves the imported data points in the graph (demo data) and skips taking it back.
 """
@@ -27,7 +27,7 @@ import uuid
 
 BACTWIN = os.environ.get("BACTWIN_URL", "http://localhost:5670")
 KEYCLOAK = "http://localhost:9345/realms/gaeco/protocol/openid-connect/token"
-BUILDING = "ekkodale Headquarter"
+BUILDING = os.environ.get("BACTWIN_BUILDING", "Medical Clinic")
 DEVICE = 1100
 
 failures = []

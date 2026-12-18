@@ -21,7 +21,7 @@ https://www.amev-online.de/AMEVInhalt/Planen/Gebaeudeautomation/BACtwin/
   Bibliothek 1, sheet "4.2 BAS UUID de-en" -> blocks 1-8 (abbreviation, designation de/en, UUID, status)
   Bibliothek 2, sheet "8 BACtwin_Objects_DE" -> object templates (id, object type, UUID)
 
-Quirks handled (see UC-6, 2.7):
+Quirks handled:
   - sheet 4.2: block 1 rows are shifted (cost group in the "Kuerzel" column, VDI abbreviation next to it)
   - "###" (block "1,2,3,4,5,6", "nicht definiert") is the filler, not a value -> not exported
   - block 4 is split into medium (2 chars, entries "XX~") and position (1 char, placeholder entries

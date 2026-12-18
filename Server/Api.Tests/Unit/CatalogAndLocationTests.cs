@@ -46,7 +46,7 @@ public class CatalogAndLocationTests
     private static LocationChain Chain(string? storey, string? space, string? code = "1") => new()
     {
         Target = new LocationNode(Guid.NewGuid(), "x", "IfcSpace", space),
-        Building = new LocationNode(Guid.NewGuid(), "b", "Building", "ekkodale Headquarter"),
+        Building = new LocationNode(Guid.NewGuid(), "b", "Building", "Musterhaus"),
         BuildingCode = code,
         Storey = storey is null ? null : new LocationNode(Guid.NewGuid(), "s", "IfcBuildingStorey", storey),
         Space = space is null ? null : new LocationNode(Guid.NewGuid(), "r", "IfcSpace", space),
@@ -55,16 +55,16 @@ public class CatalogAndLocationTests
     [Fact]
     public void Suggestion_FollowsTheAmevPattern()
     {
-        var suggestions = OrtsBasSuggester.Suggest(Chain("Ebene 0", "1"), OperatorSpecification.AmevExample());
+        var suggestions = OrtsBasSuggester.Suggest(Chain("Level 0", "1"), OperatorSpecification.AmevExample());
 
         suggestions.Select(s => s.Value).ShouldBe(["1", "000001", "R0001"]);
-        suggestions[1].Source.ShouldBe("Geschoss + Raum: Ebene 0 / 1");
+        suggestions[1].Source.ShouldBe("Geschoss + Raum: Level 0 / 1");
     }
 
     [Theory]
-    [InlineData("Ebene 0", "00")]
+    [InlineData("Ebene 2", "02")]
     [InlineData("4.OG", "04")]
-    [InlineData("Ebene -1", "U1")]
+    [InlineData("Ebene -2", "U2")]
     [InlineData("Dach", "Dach")]
     public void StoreyCode_FromTheStoreyName(string name, string code) =>
         OrtsBasSuggester.StoreyCode(name).ShouldBe(code);
@@ -72,9 +72,9 @@ public class CatalogAndLocationTests
     [Fact]
     public void Suggestion_WithoutBuildingCode_UsesTheNameCutToTheBlock()
     {
-        var suggestions = OrtsBasSuggester.Suggest(Chain("Ebene 1", "EG.001", code: null), OperatorSpecification.AmevExample());
+        var suggestions = OrtsBasSuggester.Suggest(Chain("Level 1", "EG.001", code: null), OperatorSpecification.AmevExample());
 
-        suggestions[0].Value.ShouldBe("ekkoda");
+        suggestions[0].Value.ShouldBe("Muster");
         suggestions[1].Value.ShouldBe("01EG00"); // "." is not allowed, cut to 6
     }
 

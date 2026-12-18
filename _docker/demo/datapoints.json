@@ -1,11 +1,10 @@
 {
-  "building": "ekkodale Headquarter",
   "dataPoints": [
     {
-      "name": "Raumtemperatur Raum 1 (Raumbediengerät, Temperatur-Messwert)",
+      "name": "Raumtemperatur Raum 1A01 (Raumbediengerät, Temperatur-Messwert)",
       "target": {
-        "storey": "Ebene 0",
-        "space": "1"
+        "storey": "First Floor",
+        "space": "1A01"
       },
       "input": {
         "gewerk": "480",
@@ -24,21 +23,21 @@
         "deviceInstance": 1001,
         "objectInstance": 1,
         "objectTemplate": "AI_MW_T_L_RU_AMEV1",
-        "description": "Raumtemperatur Raum 1",
+        "description": "Raumtemperatur Raum 1A01",
         "baugruppe": "TME",
         "baugruppeNr": 1,
         "ortsBlocks": [
           null,
-          null,
+          "1A01",
           "R0001"
         ]
       }
     },
     {
-      "name": "Präsenzmelder Raum 1 mit Datenaufzeichnung",
+      "name": "Präsenzmelder Raum 1A01 mit Datenaufzeichnung",
       "target": {
-        "storey": "Ebene 0",
-        "space": "1"
+        "storey": "First Floor",
+        "space": "1A01"
       },
       "input": {
         "gewerk": "480",
@@ -58,12 +57,12 @@
         "deviceInstance": 1001,
         "objectInstance": 2,
         "objectTemplate": "TL_AN_C_AMEV1",
-        "description": "Präsenz Raum 1 Trendlog",
+        "description": "Präsenz Raum 1A01 Trendlog",
         "baugruppe": "GBG",
         "baugruppeNr": 1,
         "ortsBlocks": [
           null,
-          null,
+          "1A01",
           "R0001"
         ]
       }
@@ -71,7 +70,7 @@
     {
       "name": "Tür Endschalter Rückmeldung (an einer Tür)",
       "target": {
-        "storey": "Ebene 0",
+        "storey": "First Floor",
         "elementClass": "IfcDoor"
       },
       "input": {
@@ -92,13 +91,15 @@
         "description": "Tür Endschalter Rückmeldung",
         "ortsBlocks": [
           null,
-          "00TUR1",
+          "01TUR1",
           "R0001"
         ]
       }
     }
   ],
   "roomTemperature": {
+    "storey": "First Floor",
+    "rooms": 12,
     "description": "Raumtemperatur Raum {space}",
     "firstObjectInstance": 101,
     "input": {

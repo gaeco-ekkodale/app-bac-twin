@@ -32,9 +32,9 @@ const FIELD_KEYS = new Set([
 const shownAtField = (i: Issue) => FIELD_KEYS.has(i.field) || /^ortsBlocks\.\d+$/.test(i.field)
 
 /**
- * Edit form of one BACtwin data point (PBI 9830), in three steps: the place (Orts-BAS, prefilled from the
+ * Edit form of one BACtwin data point, in three steps: the place (Orts-BAS, prefilled from the
  * parent chain and reshaped by the user), the function (Funktions-BAS, only from the AMEV selection lists)
- * and the BACnet address. Every change is checked by the service (PBI 9831); next to the form the key
+ * and the BACnet address. Every change is checked by the service; next to the form the key
  * grows block by block and says what each block means. Saving is blocked while an error is open.
  */
 export function DataPointForm({

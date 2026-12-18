@@ -7,7 +7,7 @@
   single source NuGet cannot load fails the whole restore. The Gaeco.* and Guideline.* packages come
   from the gaeco feed, which needs a GitHub token with read:packages.
 
-  CI does not use this file: the pipelines build through Nuke and never read the compose secrets.
+  CI does not use this file and never reads the compose secrets.
 -->
 <configuration>
   <packageSources>

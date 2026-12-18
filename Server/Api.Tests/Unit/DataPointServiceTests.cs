@@ -70,6 +70,28 @@ public class DataPointServiceTests
         _writer.Events.OfType<NodeUpserted>().ShouldAllBe(e => e.Classification == BactwinVocabulary.DataPoint);
     }
 
+    [Fact]
+    public async Task ASpaceOfAModelWithASite_ResolvesToThePortfolioBuildingAndItsCode()
+    {
+        var project = _graph.Add(Vocabulary.IfcProjectClass);
+        var site = _graph.Add(Vocabulary.IfcSiteClass);
+        var ifcBuilding = _graph.Add(Vocabulary.IfcBuildingClass);
+        var storey = _graph.Add(Vocabulary.StoreyClass);
+        var building = _graph.Add(Vocabulary.BuildingClasses[0]);
+        building.Properties[Vocabulary.BuildingCodeProperty] = "B-01";
+        _graph.Relate(project.Id, Vocabulary.AggregatesRelation, site.Id);
+        _graph.Relate(site.Id, Vocabulary.AggregatesRelation, ifcBuilding.Id);
+        _graph.Relate(ifcBuilding.Id, Vocabulary.AggregatesRelation, storey.Id);
+        _graph.Relate(storey.Id, Vocabulary.AggregatesRelation, _space.Id);
+        _graph.Relate(building.Id, Vocabulary.BuildingToModelRelations[0], ifcBuilding.Id);
+
+        var (location, _) = await _service.ResolveTargetAsync(_space.Id, CancellationToken.None);
+
+        location.IfcBuilding!.Id.ShouldBe(ifcBuilding.Id);
+        location.Building!.Id.ShouldBe(building.Id);
+        location.BuildingCode.ShouldBe("B-01");
+    }
+
     private sealed class FakeProjection : IProjectionRepository
     {
         private readonly List<GraphNode> _nodes = [];
@@ -84,6 +106,9 @@ public class DataPointServiceTests
 
         public void Link(Guid dataPoint, Guid target) =>
             _edges.Add(new GraphEdge { SubjectId = dataPoint, PropertyUri = BactwinVocabulary.IsAbout, ObjectId = target });
+
+        public void Relate(Guid subject, string relation, Guid target) =>
+            _edges.Add(new GraphEdge { SubjectId = subject, PropertyUri = relation, ObjectId = target });
 
         public Task<GraphNode?> GetNodeAsync(Guid id, CancellationToken cancellationToken = default) =>
             Task.FromResult(_nodes.FirstOrDefault(n => n.Id == id));

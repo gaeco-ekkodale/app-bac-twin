@@ -136,9 +136,9 @@ public class AksImportTests
     [Theory]
     [InlineData("U02", -2)]
     [InlineData("2.UG", -2)]
-    [InlineData("Ebene -1", -1)]
+    [InlineData("Ebene -3", -3)]
     [InlineData("EG", 0)]
-    [InlineData("Ebene 0", 0)]
+    [InlineData("Ebene 2", 2)]
     [InlineData("6.OG", 6)]
     [InlineData("OG 3", 3)]
     [InlineData("Dach", null)]
@@ -158,9 +158,9 @@ public class AksImportTests
     {
         static TreeSpace Space(string name) => new(Guid.NewGuid(), name, null, [], []);
         var basement = new TreeStorey(Guid.NewGuid(), "Ebene -2", null, [], [Space("U02-00-001")], []);
-        var ground = new TreeStorey(Guid.NewGuid(), "Ebene 0", null, [], [Space("1"), Space("2")], []);
-        return new BuildingTree(Guid.NewGuid(), "HQ", "https://ibpdi.org/ontology/2.0/Building", [],
-            [new TreeModel(Guid.NewGuid(), "HQ IFC", null, [])], [basement, ground]);
+        var ground = new TreeStorey(Guid.NewGuid(), "Level 0", null, [], [Space("1"), Space("2")], []);
+        return new BuildingTree(Guid.NewGuid(), "Musterhaus", "https://ibpdi.org/ontology/2.0/Building", [],
+            [new TreeModel(Guid.NewGuid(), "Musterhaus IFC", null, [])], [basement, ground]);
     }
 
     [Fact]

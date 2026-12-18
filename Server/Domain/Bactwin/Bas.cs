@@ -94,7 +94,7 @@ public static class BasCodec
         number is { } n ? n.ToString(new string('0', digits), CultureInfo.InvariantCulture) : new string(MissingDigit, digits);
 
     /// <summary>
-    /// Splits a complete BAS into the form fields (UC-6 A4: prefill from a data point list; test T1).
+    /// Splits a complete BAS into the form fields (prefill from a data point list).
     /// Returns null with a reason when the key does not follow the specification.
     /// </summary>
     public static DataPointInput? Parse(string bas, OperatorSpecification spec, BactwinCatalog catalog, out string? error)

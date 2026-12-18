@@ -67,7 +67,7 @@ public enum GewerkFormat
     Letter,
 }
 
-/// <summary>How the extension (block 8) is attached (sheet 27 item 12; UC-6 2.7: PDF and library differ).</summary>
+/// <summary>How the extension (block 8) is attached (sheet 27 item 12; PDF and library differ).</summary>
 public enum ExtensionVariant
 {
     /// <summary><c>…_MW~01_TL</c>: own block with separator (PDF table 2, sheet 4.1).</summary>

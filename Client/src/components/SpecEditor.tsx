@@ -25,7 +25,7 @@ const SOURCES: [OrtsSource, string][] = [
 ]
 
 /**
- * Operator specification per portfolio (PBI 9829, AMEV library 3 sheet 27): the Orts-BAS blocks
+ * Operator specification per portfolio (AMEV library 3 sheet 27): the Orts-BAS blocks
  * and the syntax variants of the BACtwin-BAS. Drives the checks and the composition of the BAS.
  * Changing it needs the role admin of app-bac-twin (GET /api/me); without it the form is read-only.
  */

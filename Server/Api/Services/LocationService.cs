@@ -16,7 +16,7 @@ using Gaeco.BacTwin.Domain.Repositories;
 namespace Gaeco.BacTwin.Api.Services;
 
 /// <summary>
-/// Walks from a building object up to its portfolio (UC-6 2.9, like gaeco-mcp <c>mcp_ancestors</c>):
+/// Walks from a building object up to its portfolio (like gaeco-mcp <c>mcp_ancestors</c>):
 /// element -containsElement- storey/space -aggregates- storey -aggregates- IfcBuilding
 /// -BuildingHasIfcBuilding- IBPDI building -portfolioHasBuilding- portfolio.
 /// </summary>
@@ -47,8 +47,10 @@ public class LocationService(IProjectionRepository projection, GraphVocabulary v
         {
             var parents = await projection.GetIncomingEdgesAsync([current.Id], upward, cancellationToken: cancellationToken);
             // Spatial containment first: an element contained in a space is also listed at its storey.
+            // At an IfcBuilding the portfolio building comes before the IfcSite: above the site there
+            // is only the IfcProject.
             var edge = parents
-                .OrderBy(e => e.PropertyUri == vocabulary.ContainsElementRelation ? 0 : e.PropertyUri == vocabulary.AggregatesRelation ? 1 : 2)
+                .OrderBy(e => Rank(e.PropertyUri))
                 .FirstOrDefault(e => !visited.Contains(e.SubjectId));
             if (edge is null)
                 break;
@@ -64,6 +66,12 @@ public class LocationService(IProjectionRepository projection, GraphVocabulary v
         // A storey that contains the element directly, while a space of that storey is not known: fine.
         return chain;
     }
+
+    private int Rank(string relation) =>
+        relation == vocabulary.ContainsElementRelation ? 0
+        : vocabulary.BuildingToModelRelations.Contains(relation) ? 1
+        : relation == vocabulary.AggregatesRelation ? 2
+        : 3;
 
     private LocationChain Assign(LocationChain chain, GraphNode node)
     {
